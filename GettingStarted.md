@@ -167,7 +167,7 @@ The [[ n-orm/writemodels | Data Model ]] article may also be helpful.
 
 # Selecting a store #
 
-Once your data model is created, you need to state in which [[ http://wiki.n-orm.googlecode.com/hg/storage/apidocs/com/googlecode/n_orm/storeapi/Store.html | store ]] your persisting elements are to be stored and retrieved from. This is merely done by placing a `store.properties` file in the CLASSPATH. Stores are defined at package level, and should be placed in the package of your data model. For instance, the store for class `com.mycompany.myproject.mycomponent.MyClass` will be searched in `com/mycompany/myproject/mycomponent/store.properties` anywhere in the CLASSPATH. If this resource is not found, it will the be searched in:
+Once your data model is created, you need to state in which [[ https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/storeapi/Store.html | store ]] your persisting elements are to be stored and retrieved from. This is merely done by placing a `store.properties` file in the CLASSPATH. Stores are defined at package level, and should be placed in the package of your data model. For instance, the store for class `com.mycompany.myproject.mycomponent.MyClass` will be searched in `com/mycompany/myproject/mycomponent/store.properties` anywhere in the CLASSPATH. If this resource is not found, it will the be searched in:
 1. `com/mycompany/myproject/store.properties`,
 2. `com/mycompany/store.properties`,
 3. `com/store.properties` and
@@ -175,7 +175,7 @@ Once your data model is created, you need to state in which [[ http://wiki.n-orm
 
 Available stores are the following:<br>
 <table><tr><td>Store</td><td>Description</td><td>`store.properties`</td></tr>
-<tr><td>[[ http://wiki.n-orm.googlecode.com/hg/storage/apidocs/com/googlecode/n_orm/memory/Memory.html | Memory ]]</td><td>Simple in-memory store ; nice for testing. Not serialized, i.e. looses all its data as soon as the JVM stops.</td><td>
+<tr><td>[[ https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/memory/Memory.html | Memory ]]</td><td>Simple in-memory store ; nice for testing. Not serialized, i.e. looses all its data as soon as the JVM stops.</td><td>
 `class=com.googlecode.n_orm.memory.Memory`
 `singleton=INSTANCE`
 </td></tr>

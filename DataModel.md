@@ -1,5 +1,5 @@
 # Persisting elements #
-Data classes have a certain number of [constraints](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html). Here is an example of a persisting data class [BookStore](https://github.com/fondemen/n-orm/tree/master/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/BookStore.java) taken from the [sample project](https://github.com/fondemen/n-orm/tree/master/#hg%2Fsample).
+Data classes have a certain number of [constraints](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html). Here is an example of a persisting data class [BookStore](https://github.com/fondemen/n-orm/tree/master/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/BookStore.java) taken from the [sample project](https://github.com/fondemen/n-orm/tree/master/sample).
 ```
 @Persisting
 public class BookStore {

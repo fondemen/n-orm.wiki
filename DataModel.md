@@ -1,5 +1,5 @@
 # Persisting elements #
-Data classes have a certain number of [constraints](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html). Here is an example of a persisting data class [BookStore](http://code.google.com/p/n-orm/source/browse/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/BookStore.java) taken from the [sample project](http://code.google.com/p/n-orm/source/browse/#hg%2Fsample).
+Data classes have a certain number of [constraints](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html). Here is an example of a persisting data class [BookStore](https://github.com/fondemen/n-orm/tree/master/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/BookStore.java) taken from the [sample project](https://github.com/fondemen/n-orm/tree/master/#hg%2Fsample).
 ```
 @Persisting
 public class BookStore {
@@ -14,7 +14,7 @@ public class BookStore {
 }
 ```
 
-The [Persisting annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html) makes the BookStore class automatically implement the [PersistingElement](http://code.google.com/p/n-orm/source/browse/storage/src/main/java/com/googlecode/n_orm/PersistingElement.java) interface plus all the necessary implementation as some kind of [mixin](http://en.wikipedia.org/wiki/Mixin) injection.
+The [Persisting annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html) makes the BookStore class automatically implement the [PersistingElement](https://github.com/fondemen/n-orm/tree/master/storage/src/main/java/com/googlecode/n_orm/PersistingElement.java) interface plus all the necessary implementation as some kind of [mixin](http://en.wikipedia.org/wiki/Mixin) injection.
 
 Data classes can inherit from each other. Be aware that the [Persisting annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html) is inherited.
 
@@ -26,7 +26,7 @@ Data classes automatically implement the [Comparable](http://download.oracle.com
 
 The BookStore class defines an attribute name with a [Key annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html). A key is a mean to uniquely identify a data object. A data class must define at least one key. In case it defines more than one key, they must be explicitly ordered. In this latter situation, an object is identified according to values for **all** its keys, including keys for superclasses.
 
-Another example is the [Book](http://code.google.com/p/n-orm/source/browse/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/Book.java) class, taken from the same project:
+Another example is the [Book](https://github.com/fondemen/n-orm/tree/master/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/Book.java) class, taken from the same project:
 ```
 @Persisting
 public class Book {
@@ -340,7 +340,7 @@ for(Element e : sut.elements)
 
 ## Modeling multiple associations ##
 
-In case one persisting element belongs to another persisting element (e.g. a Book belonging to a BookStore), you might not always want to create a column family. Instead, try to refer to the owner BookStore from the Book as its first-order key as it is done in the [Sample project](http://code.google.com/p/n-orm/source/browse/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/Book.java). To find the owned elements, you can then perform a search on the datastore (see [Bookstore.getBooks()](http://code.google.com/p/n-orm/source/browse/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/BookStore.java) operation).
+In case one persisting element belongs to another persisting element (e.g. a Book belonging to a BookStore), you might not always want to create a column family. Instead, try to refer to the owner BookStore from the Book as its first-order key as it is done in the [Sample project](https://github.com/fondemen/n-orm/tree/master/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/Book.java). To find the owned elements, you can then perform a search on the datastore (see [Bookstore.getBooks()](https://github.com/fondemen/n-orm/tree/master/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/BookStore.java) operation).
 
 More generally, in case you have a 1/N relationship, prefer setting a key to handling a column family as key search is better managed than column families in most data stores.
 

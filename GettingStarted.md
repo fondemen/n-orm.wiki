@@ -2,7 +2,7 @@
 
 You need to have installed:
   * [Java](http://java.sun.com) JDK v.1.8
-  * [mercurial](http://mercurial.selenic.com) in case you want sources
+  * [mercurial](https://www.mercurial-scm.org) in case you want sources
   * [maven 3](http://maven.apache.org/) for building the project and work with it
   * [the AspectJ compiler](http://www.eclipse.org/aspectj) in case you don't want to work with maven
 

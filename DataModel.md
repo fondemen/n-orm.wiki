@@ -76,7 +76,7 @@ BookStore bs = (BookStore)new BookStore("cnaf").getCachedVersion();
 
 # Storing, retrieving, searching, and processing #
 
-To store such a persisting data object, just use the [store method](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#store()):
+To store such a persisting data object, just use the [store method](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#store--):
 ```
 BookStore bs = new BookStore("cnaf");
 bs.setAddress("Turing str. 41");

@@ -1,6 +1,6 @@
 # Persisting elements #
 Data classes have a certain number of [constraints](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html). Here is an example of a persisting data class [BookStore](https://github.com/fondemen/n-orm/tree/master/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/BookStore.java) taken from the [sample project](https://github.com/fondemen/n-orm/tree/master/sample).
-```
+``` java
 @Persisting
 public class BookStore {
 	@Key private String name;
@@ -27,7 +27,7 @@ Data classes automatically implement the [Comparable](http://download.oracle.com
 The BookStore class defines an attribute name with a [Key annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html). A key is a mean to uniquely identify a data object. A data class must define at least one key. In case it defines more than one key, they must be explicitly ordered. In this latter situation, an object is identified according to values for **all** its keys, including keys for superclasses.
 
 Another example is the [Book](https://github.com/fondemen/n-orm/tree/master/sample/src/main/java/com/googlecode/n_orm/sample/businessmodel/Book.java) class, taken from the same project:
-```
+``` java
 @Persisting
 public class Book {
         @Key(order=1) private BookStore bookStore;
@@ -47,11 +47,11 @@ public class Book {
 Here, the Book data class defines N different keys giving each of them an order from 1 to N. Order number must not overlap, including in case of inheritance. One can see here that keys may have various natures: simple types (though reals are not supported), other data classes, classes with key-only attributes, and arrays of such types.
 
 To get the actual identifier for an element, use the [getIdentifier](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#getIdentifier--) method. To get an element whose identifier is known, proceed as follows
-```
+``` java
 BookStore bs = new BookStore("cnaf");
 String id = bs.getIdentifier();
 ```
-```
+``` java
 BookStore bs = StorageManagement.getElement(BookStore.class, id);
 ```
 Note that the identifier uses some non-printable characters as separators.
@@ -61,15 +61,15 @@ Persisting elements of the same class and with the same key are considered equiv
 In case you want to reverse the natural order of elements, just use the [reversed](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html#reverted--) property for the Key annotation. As an example, this feature will be useful in case you need to know an element with the latest possible date.
 
 n-orm uses a cache to make correspond an identifier with an object. To use this cache, you can proceed as follows:
-```
+``` java
 BookStore bs = StorageManagement.getElementWithKeys(BookStore.class, "cnaf");
 ```
 or
-```
+``` java
 BookStore bs = StorageManagement.getElementUsingCache(new BookStore("cnaf"));
 ```
 or
-```
+``` java
 BookStore bs = (BookStore)new BookStore("cnaf").getCachedVersion();
 ```
 [More details](#persisting-elements-cache) are available at the end of this article
@@ -77,7 +77,7 @@ BookStore bs = (BookStore)new BookStore("cnaf").getCachedVersion();
 # Storing, retrieving, searching, and processing #
 
 To store such a persisting data object, just use the [store method](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#store--):
-```
+``` java
 BookStore bs = new BookStore("cnaf");
 bs.setAddress("Turing str. 41");
 bs.store();
@@ -88,7 +88,7 @@ b.setNumber(10);
 b.store();
 ```
 To find back persisted elements, just re-create the object, and activate them so that they are updated with data from the data store:
-```
+``` java
 BookStore bs = new BookStore("cnaf");
 Book b = new Book(bs, "n-orm for dummies");
 b.activate();
@@ -96,7 +96,7 @@ assert b.getNumber() == 10;
 ```
 
 If you don't (want to) remember whether an object was activated or not but still want to avoid activating an already activated element, you can use [activateIfNotAlready()](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateIfNotAlready-java.lang.String...-). In case you want an element to be activated if and only if not activated during the last X milliseconds, use [activateIfNotAlready(long)](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateIfNotAlready-long-java.lang.String...-).
-```
+``` java
 BookStore bs = new BookStore("cnaf");
 Book b = new Book(bs, "n-orm for dummies");
 b.activateIfNotAlready(); //Triggers a store request
@@ -106,14 +106,14 @@ b.activateIfNotAlready(); //Does not trigger a store request
 ```
 
 This obviously means that you need to know key values. When it is not the case, you have to scan the data store. To efficiently do that, elements are stored in the data store in ascending order, class by class. To find elements, just indicate the expected class, key values (for all keys of order 1 to N where N <= M and M is the number of keys) and a maximal number of possible values:
-```
+``` java
 //Finding all books from the book store
 StorageManagement.findElements().ofClass(Book.class)
 	.withKey("bookStore").setTo(bs)
 	.withAtMost(10000).elements().go();
 ```
 You can also search for elements between two keys, provided you explicit the expected values for keys of a lower [order](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html#order--):
-```
+``` java
 StorageManagement.findElements().ofClass(Book.class)
 	.withKey("bookStore").setTo(bs)
 	.withKey("title").between("M").and("N")
@@ -124,7 +124,7 @@ Instead of the [go](https://fondemen.github.io/n-orm/storage/apidocs/com/googlec
 
 By default, returned elements are not activated, and you need to activate them explicitly, thus triggering another store query for each element of the collection. Instead, you can use the [andActivate](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#andActivate-java.lang.String...-) clause:
 
-```
+``` java
 StorageManagement.findElements().ofClass(Book.class)
 	.withKey("bookStore").setTo(bs)
 	.withAtMost(10000).elements()
@@ -133,7 +133,7 @@ StorageManagement.findElements().ofClass(Book.class)
 
 If you just need to count the number of elements matching the query,  the [count](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#count--) method is far more efficient:
 
-```
+``` java
 StorageManagement.findElements().ofClass(Book.class)
 	.withKey("bookStore").setTo(bs).count();
 ```
@@ -141,7 +141,7 @@ StorageManagement.findElements().ofClass(Book.class)
 Range implies to be able to compare persisting elements between them. Sorting uses the natural sort for each one of the keys: number 0 is less than number 10, character string "abc" is less than "abcd" and "abd". To order persisting elements between them, their key are compared one by one using their order: if first key has same value for both persisting elements, then value for second key is compared and so on.
 
 It is often the case that you need to perform a process on each element of a store. To do so, you are encouraged to use the [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach-com.googlecode.n_orm.Process-int-long-) method over a query. This method gives you the opportunity to set a timeout for processing, and to set a maximum parallel executing tasks, as shown below:
-```
+``` java
 StorageManagement.findElements().ofClass(BookStore.class)
     .withAtMost(10000).elements()
     .forEach(new Process<BookStore>() {
@@ -154,7 +154,7 @@ StorageManagement.findElements().ofClass(BookStore.class)
 In that example, at most 10 000 book stores are deleted from the store using 10 parallel threads. Execution should be performed in less than 20 seconds unless an exception is thrown.
 
 Sometimes, stores accept performing some code directly on the store server. This is the case for HBase. To invoke such a remote process, use the [remoteForEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#remoteForEach-com.googlecode.n_orm.Process-com.googlecode.n_orm.Callback-int-long-) method instead:
-```
+``` java
 WaitingCallBack wc = new WaitingCallBack();
 StorageManagement.findElements().ofClass(Book.class)
     .withKey("bookStore").setTo(bssut)
@@ -179,7 +179,7 @@ _Default constructors_ are preferred. Then, in order to inject data from key, ke
 
 A _keyed constructor_ is a constructor that takes all key types as parameter following the key order. Previous example showed a key constructor:
 
-```
+``` java
 @Persisting
 public class Book {
         @Key(order=1) private BookStore bookStore; // first key
@@ -204,7 +204,7 @@ All non static, non final, non transient, non [transient](https://fondemen.githu
 
 Only changed attributes are considered for being sent to store. Changed attributes are those attributes that got a value set since last time object was synchronized with data store (stored, activated or found - see [above)](#storing-retrieving-searching-and-processing), or since it was pre-initialized. By _pre-initialization_, we mean when object was created by the JVM, but **before** constructor is run (including supertype constructors). This means that any attribute whose value is set in the constructor, or whose value was set while declaring it is to be considered as changed next time data will be sent to data store. As an example:
 
-```
+``` java
 @Persisting
 public class BookStore {
 	@Key private String name;
@@ -218,7 +218,7 @@ public class BookStore {
 ```
 
 If one want to change an existing BookStore instance, s/he may write
-```
+``` java
 BookStore bs = new BookStore("cnaf");
 bs.address = "1, Baker Str.";
 bs.store()
@@ -228,7 +228,7 @@ The problem is that `bs.creationDate` was detected as changed since it was initi
 
 Instead, one should better write:
 
-```
+``` java
 @Persisting
 public class BookStore {
 	@Key private String name;
@@ -260,7 +260,7 @@ public class BookStore {
 ```
 
 With the previous code
-```
+``` java
 BookStore bs = new BookStore("cnaf");
 bs.address = "1, Baker Str.";
 bs.store()
@@ -270,7 +270,7 @@ will only send the new address to data store, leaving `creationDate` at its curr
 # Column families #
 
 It is possible to define Map or Set attributes to represent [column families](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/storeapi/Store.html):
-```
+``` java
 public static class Element {
 	@Key public int anint;
 	@Key(order=2) public String key;
@@ -306,7 +306,7 @@ Here, Container.elements represents a column family as it is a Set (could have b
 Column families can contain persisting elements, simple elements (String, int, Byte, ...) and other objects whose class contains attributes all marked `@Key`. In the latter case, contained (be them keys or values) elements data are fully contained in their key and don't need to be persisting.
 
 Storing column families is transparent:
-```
+``` java
 Container sut = new Container("key");
 for(int i = 1 ; i <= 10; ++i) {
 	sut.elements.add(new Element("E" + i));
@@ -315,7 +315,7 @@ sut.store();
 ```
 
 Activating a column family for a persisting element must be done explicitly  to avoid unnecessary activation of numerous elements:
-```
+``` java
 Container copy = new Container(sut.key);
 copy.activate("elements"); //Also activates simple properties
 assert sut.elements.size() == copy.elements.size();
@@ -325,12 +325,12 @@ for(Element e : sut.elements)
 You can also activate only a column family without also activating simple properties, [with](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateColumnFamily-java.lang.String-java.lang.Object-java.lang.Object-) or [without](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateColumnFamily-java.lang.String-) a constraint on the range of elements to be activated.
 
 Another possibility, is to use the [Implicit annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/ImplicitActivation.html) while declaring the column familiy:
-```
+``` java
 @Persisting public static class Container {
 	@ImplicitActivation public Set<Element> elements = ...
 }
 ```
-```
+``` java
 Container copy = new Container(sut.key);
 copy.activate(); //no need to state activate("elements")
 assert sut.elements.size() == copy.elements.size();
@@ -347,7 +347,7 @@ More generally, in case you have a 1/N relationship, prefer setting a key to han
 # Incrementing properties #
 
 In case you want to have counter-like properties, you will certainly need to write something like this:
-```
+``` java
 @Persisting
 public class Book {
     @Key private String isbn;
@@ -372,7 +372,7 @@ A problem with this approach is that you have to think activating your book each
 
 Instead, you can declare the `inStock` property as [incrementing](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Incrementing.html). This makes the property be stored not with its actual value, but with an increment value (i.e. the difference between the value at `store()` time and the value at the previous `activate()`, `store()`, or 0). As a consequence, there is no longer a need for activating the object before any property set. New version for the book class becomes:
 
-```
+``` java
 @Persisting
 public class Book {
     @Key private String isbn;
@@ -395,7 +395,7 @@ myBook.save();
 Map column families can also be marked as incrementing. In this case, values for elements are sent to their store using an increment rather than sending their absolute value.
 
 By default, incrementing properties can only increment over time (and thus must be positive !). You can change this behavior by stating the mode:
-```
+``` java
 @Persisting
 public class Book {
     @Key private String isbn;
@@ -405,7 +405,7 @@ public class Book {
 ```
 
 Nevertheless, incrementing properties have to be used with care, as examplified below:
-```
+``` java
 Book b1 = ...;
 assert b1.inStore = 0;
 b1.store();
@@ -430,14 +430,14 @@ Immediate check is only available on properties. Regarding column families, it i
 # Activation and storage of a graph of persisting elements #
 
 A persisting element is often related to other persisting elements. When a persisting element is stored or activated, all its dependencies can also stored or activated (transitively) in the following way:
-```
+``` java
 @Persisting
 public class Book {
     @Key @ImplicitActivation public BookStore bookStore;
 }
 ```
 
-```
+``` java
 BookStore bs = new BookStore("cnaf");
 Book b = new Book(bs, "n-orm for dummies");
 
@@ -453,7 +453,7 @@ Elements in a column family (i.e. in a Set or a Map) can also be automatically a
 # Persisting elements cache #
 
 In order for cyclic graph not to indefinitely create new object while activating them, a [cache](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/cache/Cache.html) of elements is maintained for each one of your threads. A side-effect for this is the following:
-```
+``` java
 BookStore bs1 = new BookStore("cnaf");
 BookStore bs2 = StorageManagement.getElement(BookStore.class, bs1.getIdentifier()); //or a search result
 assert bs1 == bs2;
@@ -462,7 +462,7 @@ assert bs1 == bs2;
 As it is a per-thread cache, you don't need to think of thread safety unless you share persisting elements between threads. In the latter case, you must protect you store and activation calls with a synchronized section either on the stored / activated object, or on the stored / activated column family.
 
 In order to share elements between threads, you can try to explicitly put an element E into a thread's cache by calling the following code from the destination thread before using the element E:
-```
+``` java
 KeyManagement.getInstance().register(E);
 ```
 

@@ -18,7 +18,7 @@ The [Persisting annotation](https://fondemen.github.io/n-orm/storage/apidocs/com
 
 Data classes can inherit from each other. Be aware that the [Persisting annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html) is inherited.
 
-All non static, non final, non transient, non [transient](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Transient.html)-annotated properties will be considered for storage. Possible types are simple types (int, String, ...),  data classes, non-data classes that only define attributes annotated with [Key](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html), and arrays of such types. Maps and Sets of such types are also possible (see [below](#Column_families.md)).
+All non static, non final, non transient, non [transient](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Transient.html)-annotated properties will be considered for storage. Possible types are simple types (int, String, ...),  data classes, non-data classes that only define attributes annotated with [Key](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html), and arrays of such types. Maps and Sets of such types are also possible (see [below](column-families)).
 
 Data classes automatically implement the [Comparable](http://download.oracle.com/javase/6/docs/api/java/lang/Comparable.html) and [Serializable](http://download.oracle.com/javase/6/docs/api/java/io/Serializable.html) interfaces.
 

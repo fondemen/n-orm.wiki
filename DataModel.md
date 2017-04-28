@@ -14,7 +14,7 @@ public class BookStore {
 }
 ```
 
-The [Persisting annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html) makes the BookStore class automatically implement the [PersistingElement](https://github.com/fondemen/n-orm/tree/master/storage/src/main/java/com/googlecode/n_orm/PersistingElement.java) interface plus all the necessary implementation as some kind of [mixin](http://en.wikipedia.org/wiki/Mixin) injection.
+The [Persisting annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html) makes the BookStore class automatically implement the [PersistingElement](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html) interface plus all the necessary implementation as some kind of [mixin](http://en.wikipedia.org/wiki/Mixin) injection.
 
 Data classes can inherit from each other. Be aware that the [Persisting annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Persisting.html) is inherited.
 

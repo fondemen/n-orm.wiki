@@ -46,7 +46,7 @@ public class Book {
 
 Here, the Book data class defines N different keys giving each of them an order from 1 to N. Order number must not overlap, including in case of inheritance. One can see here that keys may have various natures: simple types (though reals are not supported), other data classes, classes with key-only attributes, and arrays of such types.
 
-To get the actual identifier for an element, use the [getIdentifier](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#getIdentifier()) method. To get an element whose identifier is known, proceed as follows
+To get the actual identifier for an element, use the [getIdentifier](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#getIdentifier--) method. To get an element whose identifier is known, proceed as follows
 ```
 BookStore bs = new BookStore("cnaf");
 String id = bs.getIdentifier();

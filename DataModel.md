@@ -95,7 +95,7 @@ b.activate();
 assert b.getNumber() == 10;
 ```
 
-If you don't (want to) remember whether an object was activated or not but still want to avoid activating an already activated element, you can use [activateIfNotAlready()](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateIfNotAlready(java.lang.String...)). In case you want an element to be activated if and only if not activated during the last X milliseconds, use [activateIfNotAlready(long)](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateIfNotAlready(long,%20java.lang.String...)).
+If you don't (want to) remember whether an object was activated or not but still want to avoid activating an already activated element, you can use [activateIfNotAlready()](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateIfNotAlready-java.lang.String...-). In case you want an element to be activated if and only if not activated during the last X milliseconds, use [activateIfNotAlready(long)](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateIfNotAlready-long-java.lang.String...-).
 ```
 BookStore bs = new BookStore("cnaf");
 Book b = new Book(bs, "n-orm for dummies");
@@ -112,7 +112,7 @@ StorageManagement.findElements().ofClass(Book.class)
 	.withKey("bookStore").setTo(bs)
 	.withAtMost(10000).elements().go();
 ```
-You can also search for elements between two keys, provided you explicit the expected values for keys of a lower [order](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html#order()):
+You can also search for elements between two keys, provided you explicit the expected values for keys of a lower [order](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html#order--):
 ```
 StorageManagement.findElements().ofClass(Book.class)
 	.withKey("bookStore").setTo(bs)
@@ -120,9 +120,9 @@ StorageManagement.findElements().ofClass(Book.class)
 	.withAtMost(1000).elements().go();
 ```
 
-Instead of the [go](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#go()) method, you are encouraged to use the [iterate](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#iterate()) and [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach(com.googlecode.n_orm.Process)) methods as elements won't be grabbed from the store immediately (which can be long and consume a lot of memory for large sets). Don't forget to [close](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/CloseableIterator.html#close()) the returned iterator... If you are looking for a precise element (i.e. you are looking for one - or zero - element), you can consider using [any](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#any()).
+Instead of the [go](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#go--) method, you are encouraged to use the [iterate](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#iterate--) and [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach-com.googlecode.n_orm.Process-) methods as elements won't be grabbed from the store immediately (which can be long and consume a lot of memory for large sets). Don't forget to [close](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/CloseableIterator.html#close--) the returned iterator... If you are looking for a precise element (i.e. you are looking for one - or zero - element), you can consider using [any](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#any--).
 
-By default, returned elements are not activated, and you need to activate them explicitly, thus triggering another store query for each element of the collection. Instead, you can use the [andActivate](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#andActivate(java.lang.String...)) clause:
+By default, returned elements are not activated, and you need to activate them explicitly, thus triggering another store query for each element of the collection. Instead, you can use the [andActivate](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#andActivate-java.lang.String...-) clause:
 
 ```
 StorageManagement.findElements().ofClass(Book.class)
@@ -131,7 +131,7 @@ StorageManagement.findElements().ofClass(Book.class)
 	andActivate().go();
 ```
 
-If you just need to count the number of elements matching the query,  the [count](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#count()) method is far more efficient:
+If you just need to count the number of elements matching the query,  the [count](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#count--) method is far more efficient:
 
 ```
 StorageManagement.findElements().ofClass(Book.class)
@@ -140,7 +140,7 @@ StorageManagement.findElements().ofClass(Book.class)
 
 Range implies to be able to compare persisting elements between them. Sorting uses the natural sort for each one of the keys: number 0 is less than number 10, character string "abc" is less than "abcd" and "abd". To order persisting elements between them, their key are compared one by one using their order: if first key has same value for both persisting elements, then value for second key is compared and so on.
 
-It is often the case that you need to perform a process on each element of a store. To do so, you are encouraged to use the [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach(com.googlecode.n_orm.Process,%20int,%20long)) method over a query. This method gives you the opportunity to set a timeout for processing, and to set a maximum parallel executing tasks, as shown below:
+It is often the case that you need to perform a process on each element of a store. To do so, you are encouraged to use the [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach-com.googlecode.n_orm.Process-int-long-) method over a query. This method gives you the opportunity to set a timeout for processing, and to set a maximum parallel executing tasks, as shown below:
 ```
 StorageManagement.findElements().ofClass(BookStore.class)
     .withAtMost(10000).elements()
@@ -153,7 +153,7 @@ StorageManagement.findElements().ofClass(BookStore.class)
 ```
 In that example, at most 10 000 book stores are deleted from the store using 10 parallel threads. Execution should be performed in less than 20 seconds unless an exception is thrown.
 
-Sometimes, stores accept performing some code directly on the store server. This is the case for HBase. To invoke such a remote process, use the [remoteForEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#remoteForEach(com.googlecode.n_orm.Process,%20com.googlecode.n_orm.Callback,%20int,%20long)) method instead:
+Sometimes, stores accept performing some code directly on the store server. This is the case for HBase. To invoke such a remote process, use the [remoteForEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#remoteForEach-com.googlecode.n_orm.Process-com.googlecode.n_orm.Callback-int-long-) method instead:
 ```
 WaitingCallBack wc = new WaitingCallBack();
 StorageManagement.findElements().ofClass(Book.class)
@@ -162,9 +162,9 @@ StorageManagement.findElements().ofClass(Book.class)
     .remoteForEach(new BookSetter((short) 50), wc, 100, 1000);
 wc.waitProcessCompleted();
 ```
-In the above example, at most 10 000 books will be performed the BookSetter [process](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Process.html) by the store itself. In case store cannot support remote procedures in Java, [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach(com.googlecode.n_orm.Process,%20int,%20long)) is invoked asynchronously, using 100 parallel threads with a 10s timeout, but only in this latter case.
+In the above example, at most 10 000 books will be performed the BookSetter [process](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Process.html) by the store itself. In case store cannot support remote procedures in Java, [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach-com.googlecode.n_orm.Process-int-long--) is invoked asynchronously, using 100 parallel threads with a 10s timeout, but only in this latter case.
 
-In contrary to [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach(com.googlecode.n_orm.Process,%20int,%20long)), [remoteForEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#remoteForEach(com.googlecode.n_orm.Process,%20com.googlecode.n_orm.Callback,%20int,%20long)) is non blocking. To be told when process is ended, you can use a [callback](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Callback.html), which is able to tell if the process is ended, and what are the errors (if any). One simple implementation for the callback is the [WaitingCallBack](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/WaitingCallBack.html) that can wait for the process to be ended.
+In contrary to [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach-com.googlecode.n_orm.Process--int-long--), [remoteForEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#remoteForEach-com.googlecode.n_orm.Process-com.googlecode.n_orm.Callback-int-long--) is non blocking. To be told when process is ended, you can use a [callback](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Callback.html), which is able to tell if the process is ended, and what are the errors (if any). One simple implementation for the callback is the [WaitingCallBack](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/WaitingCallBack.html) that can wait for the process to be ended.
 
 
 # Constraints on persisting classes #

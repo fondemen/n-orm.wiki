@@ -58,7 +58,7 @@ Note that the identifier uses some non-printable characters as separators.
 
 Persisting elements of the same class and with the same key are considered equivalent. [equals(Object)](http://download.oracle.com/javase/6/docs/api/java/lang/Object.html#equals(java.lang.Object)), [hashCode()](http://download.oracle.com/javase/6/docs/api/java/lang/Object.html#hashCode()), [toString()](http://download.oracle.com/javase/6/docs/api/java/lang/Object.html#toString()), and [compareTo(PersistingElement)](http://download.oracle.com/javase/6/docs/api/java/lang/Comparable.html#compareTo(T)) were implemented accordingly.
 
-In case you want to reverse the natural order of elements, just use the [reversed](https://wiki.n-orm.googlecode.com/hg/storage/apidocs/com/googlecode/n_orm/Key.html#reverted()) property for the Key annotation. As an example, this feature will be useful in case you need to know an element with the latest possible date.
+In case you want to reverse the natural order of elements, just use the [reversed](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html#reverted--) property for the Key annotation. As an example, this feature will be useful in case you need to know an element with the latest possible date.
 
 n-orm uses a cache to make correspond an identifier with an object. To use this cache, you can proceed as follows:
 ```

@@ -72,7 +72,7 @@ or
 ```
 BookStore bs = (BookStore)new BookStore("cnaf").getCachedVersion();
 ```
-[More details](#Persisting_elements_cache.md) are available at the end of this article
+[More details](#persisting-elements-cache) are available at the end of this article
 
 # Storing, retrieving, searching, and processing #
 

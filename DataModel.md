@@ -171,7 +171,7 @@ In contrary to [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/go
 
 ## Constructors ##
 
-In order to build up an object representing some piece of data in your data store (e.g. while using [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach(com.googlecode.n_orm.Process,%20int,%20long))), n-orm needs a constructor to be available. Two constructors can be used for this purpose, and at least one must be available:
+In order to build up an object representing some piece of data in your data store (e.g. while using [forEach](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/query/SearchableClassConstraintBuilder.html#forEach-com.googlecode.n_orm.Process-int-long-)), n-orm needs a constructor to be available. Two constructors can be used for this purpose, and at least one must be available:
   * default constructor (with no parameters)
   * keyed constructor.
 
@@ -198,11 +198,11 @@ public class Book {
 
 ## Attributes ##
 
-Attributes are simple properties which are neither [keys](#Keys_to_identify_a_persisting_element.md) nor [column families](#Column_families.md).
+Attributes are simple properties which are neither [keys](#keys-to-identify-a-persisting-element) nor [column families](#column-families).
 
-All non static, non final, non transient, non [transient](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Transient.html)-annotated properties will be considered for storage. Possible types are simple types (int, String, ...),  data classes, non-data classes that only define attributes annotated with [Key](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html), and arrays of such types. Maps and Sets of such types are also possible (see [below](#Column_families.md)).
+All non static, non final, non transient, non [transient](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Transient.html)-annotated properties will be considered for storage. Possible types are simple types (int, String, ...),  data classes, non-data classes that only define attributes annotated with [Key](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/Key.html), and arrays of such types. Maps and Sets of such types are also possible (see [below](#column-families)).
 
-Only changed attributes are considered for being sent to store. Changed attributes are those attributes that got a value set since last time object was synchronized with data store (stored, activated or found - see [above)](#Storing,_retrieving,_searching,_and_processing.md), or since it was pre-initialized. By _pre-initialization_, we mean when object was created by the JVM, but **before** constructor is run (including supertype constructors). This means that any attribute whose value is set in the constructor, or whose value was set while declaring it is to be considered as changed next time data will be sent to data store. As an example:
+Only changed attributes are considered for being sent to store. Changed attributes are those attributes that got a value set since last time object was synchronized with data store (stored, activated or found - see [above)](#storing-retrieving-searching-and-processing), or since it was pre-initialized. By _pre-initialization_, we mean when object was created by the JVM, but **before** constructor is run (including supertype constructors). This means that any attribute whose value is set in the constructor, or whose value was set while declaring it is to be considered as changed next time data will be sent to data store. As an example:
 
 ```
 @Persisting
@@ -302,7 +302,7 @@ public static class Element {
 		this.key = key;
 	}
 ```
-Here, Container.elements represents a column family as it is a Set (could have been a Map). Unlike [attributes](Attributes.md), column families **must be set in constructors**. Morevover, **column families must not be set outside constructors.**
+Here, Container.elements represents a column family as it is a Set (could have been a Map). Unlike [attributes](#attributes), column families **must be set in constructors**. Morevover, **column families must not be set outside constructors.**
 Column families can contain persisting elements, simple elements (String, int, Byte, ...) and other objects whose class contains attributes all marked `@Key`. In the latter case, contained (be them keys or values) elements data are fully contained in their key and don't need to be persisting.
 
 Storing column families is transparent:
@@ -322,7 +322,7 @@ assert sut.elements.size() == copy.elements.size();
 for(Element e : sut.elements)
 	assert copy.elements.contains(e);
 ```
-You can also activate only a column family without also activating simple properties, [with](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateColumnFamily(java.lang.String,%20java.lang.Object,%20java.lang.Object)) or [without](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateColumnFamily(java.lang.String)) a constraint on the range of elements to be activated.
+You can also activate only a column family without also activating simple properties, [with](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateColumnFamily-java.lang.String-java.lang.Object-java.lang.Object-) or [without](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/PersistingElement.html#activateColumnFamily-java.lang.String-) a constraint on the range of elements to be activated.
 
 Another possibility, is to use the [Implicit annotation](https://fondemen.github.io/n-orm/storage/apidocs/com/googlecode/n_orm/ImplicitActivation.html) while declaring the column familiy:
 ```
